@@ -31,6 +31,9 @@ create index if not exists idx_reviews_created_at
 -- (In production, restrict via Supabase Auth JWT claims)
 alter table public.reviews enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.reviews to anon, authenticated;
+
 drop policy if exists "Allow prototype full access" on public.reviews;
 create policy "Allow prototype full access"
   on public.reviews

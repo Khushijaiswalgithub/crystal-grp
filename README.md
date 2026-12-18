@@ -36,6 +36,7 @@ Internal monthly performance check-in prototype for **Crystal Group** (20-person
      - `NEXT_PUBLIC_SUPABASE_URL`
      - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
      - `GEMINI_API_KEY` (free API key from [Google AI Studio](https://aistudio.google.com/apikey))
+- `GEMINI_MODEL` (`gemini-3.5-flash-lite`)
 
 4. **Run locally**:
    ```bash

@@ -1,7 +1,7 @@
 # Crystal People (Lite) — One-Page Technical Document
 
 ## 1. Architecture Overview
-**Crystal People (Lite)** is a full-stack Next.js (App Router, TypeScript) application backed by **Supabase (PostgreSQL)** and **Google Gemini (`gemini-2.5-flash`)** via a server-side API route.
+**Crystal People (Lite)** is a full-stack Next.js (App Router, TypeScript) application backed by **Supabase (PostgreSQL)** and **Google Gemini (`gemini-3.5-flash-lite`)** via a server-side API route.
 
 - **Frontend (`src/app/page.tsx`, `src/components/`)**: Role-switched interface supporting the **Manager Console** (20-employee roster, 1–5 dimension scoring, AI Feedback Coach, AI Team Pulse) and the **Employee Timeline** (personal KPI cards, chronological monthly check-ins, AI Growth Summary).
 - **Data Layer (`src/lib/reviews-store.ts`, `supabase/schema.sql`)**: Single-table PostgreSQL design (`public.reviews`) storing one row per employee per review month (`unique(employee_id, review_month)`), with a generated `average_score` column and `created_at` timestamp. When Supabase credentials are absent, the app falls back to `localStorage` seeded with sample reviews so the prototype remains testable offline.

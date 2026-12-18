@@ -6,7 +6,9 @@ import {
   PerformanceReview,
 } from '@/lib/types';
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const envModel = process.env.GEMINI_MODEL;
+const GEMINI_MODEL =
+  !envModel || envModel === 'gemini-2.5-flash' ? 'gemini-3.5-flash-lite' : envModel;
 
 async function callGeminiJSON<T>(prompt: string): Promise<T | null> {
   const apiKey = process.env.GEMINI_API_KEY;
